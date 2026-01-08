@@ -2,6 +2,15 @@
   "files": [],
   "references": [
     { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.node.json" }
-  ]
+    { "path": "./tsconfig.node.json" },
+  ],
+  "compilerOptions": {
+        "baseUrl": "./src", // Important for resolving paths
+        "paths": {
+          "@/*": ["*"], // Map '@/*' to files within 'src'
+          // Add paths for other aliases if you defined them in vite.config.js
+          // "@components/*": ["./src/components/*"],
+        }
+  },
+  "include": ["src"]
 }

@@ -1,0 +1,20 @@
+/* center mixins */
+@mixin center {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+/* transition mixins */
+@mixin transition($delay) {
+    -webkit-transition: $delay ease-in-out;
+    -moz-transition: $delay ease-in-out;
+    transition: $delay ease-in-out;
+}
+
+@mixin transition-bezier($delay) {
+    -webkit-transition: all $delay cubic-bezier(0.33, 0.65, 0.67, 0.81);
+    -moz-transition: all $delay cubic-bezier(0.33, 0.65, 0.67, 0.81);
+    transition: all $delay cubic-bezier(0.33, 0.65, 0.67, 0.81);
+}
