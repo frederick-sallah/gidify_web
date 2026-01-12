@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import LoginLayout from "../../Layouts/UnAuthenticated/LoginLayout";
 import { NavLink } from "react-router-dom";
 import * as Yup from "yup";
@@ -6,8 +6,11 @@ import { useFormik } from "formik";
 import LoginCarousel from "../../../components/LoginCarousel";
 import OTPInput from "../../../components/OTP";
 import ArrowLeftLong from "../../../components/Icons/ArrowLeftLong";
+import { useAuth } from "../../../context/AuthContext";
+import { useNavigate } from "react-router-dom";
+import { Alert, Snackbar } from "@mui/material";
+import { post } from "../../../services/api";
 
-// Define the shape of your form values
 interface FormValues {
   email: string;
   password: string;
@@ -22,25 +25,69 @@ const validationSchema = Yup.object({
 });
 
 const LoginPage: React.FC = () => {
+  const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+  const [verifCode, setVerifCode] = useState("");
+  const [error, setError] = useState<string | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [otpShow, setOtpShow] = useState(false);
+  // State for the Snackbar
+  const [snackbarOpen, setSnackbarOpen] = useState(false);
+  const [snackbarMessage, setSnackbarMessage] = useState("");
+  const [snackbarSeverity, setSnackbarSeverity] = useState("success"); // 'success', 'error', 'info', 'warning'
+
+  // Redirect if the user is already logged in
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate("/dashboard", { replace: true }); // Redirect to dashboard
+    }
+  }, [isAuthenticated, navigate]);
 
   const formik = useFormik<FormValues>({
     // Specify the FormValues interface
     initialValues: {
-      email: "",
-      password: "",
+      email: "assokasadate@gmail.com",
+      password: "eldoS@d@te92",
     },
     validationSchema: validationSchema,
-    onSubmit: (values) => {
+    onSubmit: async (values, { setSubmitting, resetForm }) => {
       // Handle form submission here
-      console.log(JSON.stringify(values, null, 2));
+      //console.log(JSON.stringify(values, null, 2));
       setOtpShow(true);
+      try {
+        //setError(null);
+        const response = await post(
+          "/auth/login",
+          JSON.stringify(values, null, 2)
+        );
+        console.log(response.data);
+        setVerifCode(response.data.code);
+        setSnackbarMessage(response.data.message);
+        setSnackbarSeverity("success");
+        setSnackbarOpen(true);
+      } catch (err: any) {
+        setError(err.message || "An error occurred during login");
+        /*  setSnackbarMessage(err.response.data.message);
+        setSnackbarSeverity("error");
+        setSnackbarOpen(true);
+        setSubmitting(false); */
+      } finally {
+        setSubmitting(false);
+      }
     },
   });
 
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
+  };
+
+  // Handler to close the Snackbar
+  const handleCloseSnackbar = (event: any, reason: any) => {
+    // Prevents closing if the user clicks away, if desired
+    if (reason === "clickaway") {
+      return;
+    }
+    setSnackbarOpen(false);
   };
   return (
     <LoginLayout>
@@ -135,7 +182,11 @@ const LoginPage: React.FC = () => {
                     Edit
                   </button>
                 </p>
-                <OTPInput OTPlength={5} />
+                <OTPInput
+                  OTPlength={5}
+                  code={verifCode}
+                  email={formik.values.email}
+                />
                 <button
                   type="button"
                   onClick={() => setOtpShow(!otpShow)}
@@ -146,6 +197,17 @@ const LoginPage: React.FC = () => {
                 </button>
               </div>
             )}
+            {/* Snackbar Component */}
+            <Snackbar
+              open={snackbarOpen}
+              autoHideDuration={1000000}
+              onClose={handleCloseSnackbar}
+              anchorOrigin={{ vertical: "top", horizontal: "right" }}
+            >
+              <Alert onClose={handleCloseSnackbar} severity={snackbarSeverity}>
+                {snackbarMessage}
+              </Alert>
+            </Snackbar>
           </div>
         </div>
       </div>

@@ -1,0 +1,240 @@
+/* Custom Fonts */
+@font-face {
+    font-family: "ITC Avant Garde Book";
+    src:
+        local("ITC Avant Garde Book"),
+        url("../fonts/ITC-Avant-Garde-Gothic-CE-Book.woff") format("woff");
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "ITC Avant Garde Medium";
+    src:
+        local("ITC Avant Garde Medium"),
+        url("../fonts/ITC-Avant-Garde-Gothic-Medium.woff") format("woff");
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "ITC Avant Garde Bold";
+    src:
+        local("ITC Avant Garde Bold"),
+        url("../fonts/ITC-Avant-Garde-Gothic-Bold.woff") format("woff");
+    font-style: normal;
+    font-display: swap;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: "ITC Avant Garde Book", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0;
+}
+
+ul {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    margin: 0;
+    li {
+        list-style: none;
+    }
+}
+
+a {
+    text-decoration: none;
+}
+
+/* Buttons */
+button,
+a {
+    border: none;
+    outline: none;
+    font-family: "ITC Avant Garde Medium", sans-serif;
+    cursor: pointer;
+    &.btn-primary {
+        background-color: $color-primary;
+        display: inline-flex;
+        margin: 0 auto 0 0;
+        padding: 20px 30px;
+        border-radius: 100px;
+        border: none;
+        span {
+            font-size: 16px;
+            line-height: 20px;
+            font-family: "ITC Avant Garde Medium", sans-serif;
+            letter-spacing: 0;
+            color: $color-secondary;
+        }
+    }
+    &.btn-secondary {
+        background-color: $color-secondary;
+        display: inline-flex;
+        margin: 0 auto 0 0;
+        padding: 20px 30px;
+        border-radius: 100px;
+        span {
+            font-size: 16px;
+            line-height: 20px;
+            font-family: "ITC Avant Garde Medium", sans-serif;
+            letter-spacing: 0;
+            color: $color-primary;
+        }
+    }
+}
+
+p {
+    letter-spacing: 0;
+    font-family: "ITC Avant Garde Book", sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    margin: 0;
+    padding: 0;
+    &.title {
+        margin: 0 0 15px 0;
+        line-height: 20px;
+        color: $color-primary;
+        font-family: "ITC Avant Garde Medium", sans-serif;
+        padding: 0 0 0 20px;
+        position: relative;
+        &:before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: $color-secondary;
+            position: absolute;
+            top: 6px;
+            left: 0;
+        }
+    }
+}
+
+h2 {
+    font-size: 44px;
+    line-height: 48px;
+    letter-spacing: 1px;
+    font-family: "ITC Avant Garde Bold", sans-serif;
+    font-weight: normal;
+}
+
+h3 {
+    font-size: 24px;
+    line-height: 28px;
+    letter-spacing: 1px;
+    font-family: "ITC Avant Garde Medium", sans-serif;
+}
+
+/* Badge */
+.badge {
+    display: flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 0 10px;
+    border-radius: 15px;
+    color: #fff;
+    //border: solid 1px transparent;
+    font-size: 12px;
+    font-family: "ITC Avant Garde Medium", sans-serif;
+    &.close {
+        background-color: #fee9e9;
+        //border-color: #e32b3f;
+        color: #e32b3f;
+    }
+    &.available {
+        background-color: #daf5e7;
+        //border-color: #00a57f;
+        color: #00a57f;
+    }
+}
+
+/* Loading spinner */
+.loading-spinner {
+    width: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    row-gap: 20px;
+    margin: 20px auto;
+    .loader {
+        width: 50px;
+        aspect-ratio: 1;
+        --_c: no-repeat radial-gradient(farthest-side, #25b09b 92%, #0000);
+        background:
+            var(--_c) top,
+            var(--_c) left,
+            var(--_c) right,
+            var(--_c) bottom;
+        background-size: 12px 12px;
+        animation: l7 1s infinite;
+    }
+    p {
+        font-size: 18px;
+        line-height: 24px;
+        font-family: "ITC Avant Garde Medium", sans-serif;
+    }
+    @keyframes l7 {
+        to {
+            transform: rotate(0.5turn);
+        }
+    }
+}
+
+/* Favorite */
+.favorite {
+    position: absolute;
+    top: 15px;
+    right: 5px;
+    button {
+        width: 24px;
+        height: 24px;
+        background-color: transparent;
+        border: none;
+        outline: none;
+        padding: 0;
+        @include transition(0.3s);
+        z-index: 5;
+        position: relative;
+        svg {
+            width: 24px;
+            height: 24px;
+        }
+        img {
+            width: 100%;
+            height: 100%;
+            @include transition(0.3s);
+        }
+    }
+}
+
+/* Snackbar */
+.MuiSnackbar-root {
+    .MuiPaper-root {
+        max-width: 380px;
+        border-radius: 8px;
+        .MuiAlert-message {
+            font-family: "ITC Avant Garde Medium", sans-serif;
+        }
+    }
+}

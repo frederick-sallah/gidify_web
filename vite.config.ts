@@ -20,6 +20,7 @@ export default defineConfig({
           @import "@/assets/scss/_variables.scss";
           @import "@/assets/scss/_mixins.scss";
           @import "@/assets/scss/_global.scss";
+          @import "@/assets/scss/_custom.scss";
           @import "@/assets/scss/app.scss";
         `,
       },

@@ -1,15 +1,19 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import ReactFlagsSelect from "react-flags-select";
 import LoginLayout from "../../Layouts/UnAuthenticated/LoginLayout";
 import { NavLink } from "react-router-dom";
 import * as Yup from "yup";
 import { useFormik } from "formik";
 import LoginCarousel from "../../../components/LoginCarousel";
+import { userRegistration } from "../../../services/auth/auth-service";
+import { Alert, Snackbar } from "@mui/material";
+import { useAuth } from "../../../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 // Define the shape of your form values
 interface FormValues {
-  firstName: string;
-  lastName: string;
+  firstname: string;
+  lastname: string;
   email: string;
   country: string;
   password: string;
@@ -18,11 +22,11 @@ interface FormValues {
 
 // Define the validation schema using Yup
 const validationSchema = Yup.object({
-  firstName: Yup.string()
+  firstname: Yup.string()
     .min(2, "Too Short!")
     .max(50, "Too Long!")
     .required("This field is required"),
-  lastName: Yup.string()
+  lastname: Yup.string()
     .min(2, "Too Short!")
     .max(50, "Too Long!")
     .required("This field is required"),
@@ -46,24 +50,58 @@ const validationSchema = Yup.object({
 });
 
 const SignUpPage: React.FC = () => {
+  const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
   const [selectedCountry, setSelectedCountry] = useState("");
   const [isVisiblePassword, setIsVisiblePassword] = useState(false);
   const [isVisibleConfPassword, setIsVisibleConfPassword] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  // State for the Snackbar
+  const [snackbarOpen, setSnackbarOpen] = useState(false);
+  const [snackbarMessage, setSnackbarMessage] = useState("");
+  const [snackbarSeverity, setSnackbarSeverity] = useState("success"); // 'success', 'error', 'info', 'warning'
+
+  // Redirect if the user is already logged in
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate("/dashboard", { replace: true }); // Redirect to dashboard
+    }
+  }, [isAuthenticated, navigate]);
 
   const formik = useFormik<FormValues>({
     // Specify the FormValues interface
     initialValues: {
-      firstName: "",
-      lastName: "",
-      email: "",
-      country: "",
-      password: "",
-      confirmPassword: "",
+      firstname: "Sadate",
+      lastname: "ASSOKA",
+      email: "assokasadate@gmail.com",
+      country: "GH",
+      password: "eldoS@d@te92",
+      confirmPassword: "eldoS@d@te92",
     },
     validationSchema: validationSchema,
-    onSubmit: (values) => {
-      // Handle form submission here
-      alert(JSON.stringify(values, null, 2));
+
+    onSubmit: async (values, { setSubmitting, resetForm }) => {
+      delete values.confirmPassword;
+      //console.log(JSON.stringify(values, null, 2));
+      try {
+        const response = await userRegistration(
+          JSON.stringify(values, null, 2)
+        );
+        //console.log(response.message);
+        setSnackbarMessage(response.message);
+        setSnackbarSeverity("success");
+        setSnackbarOpen(true);
+        resetForm();
+        setSubmitting(false);
+      } catch (err: any) {
+        setError(err);
+        //console.log(err.response.data.message);
+        setSnackbarMessage(err.response.data.message);
+        setSnackbarSeverity("error");
+        setSnackbarOpen(true);
+        setSubmitting(false);
+      }
     },
   });
 
@@ -80,6 +118,15 @@ const SignUpPage: React.FC = () => {
     setIsVisibleConfPassword(!isVisibleConfPassword);
   };
 
+  // Handler to close the Snackbar
+  const handleCloseSnackbar = (event: any, reason: any) => {
+    // Prevents closing if the user clicks away, if desired
+    if (reason === "clickaway") {
+      return;
+    }
+    setSnackbarOpen(false);
+  };
+
   return (
     <LoginLayout>
       <div className="login-page">
@@ -94,49 +141,49 @@ const SignUpPage: React.FC = () => {
             <h1>Sign Up</h1>
             <form className="form" onSubmit={formik.handleSubmit}>
               <div className="form-item half">
-                <label htmlFor="firstName">First name</label>
+                <label htmlFor="firstname">First name</label>
                 <div
-                  className={`input-wrapper ${formik.touched.firstName && formik.errors.firstName ? "has-error" : ""}`}
+                  className={`input-wrapper ${formik.touched.firstname && formik.errors.firstname ? "has-error" : ""}`}
                 >
                   <span className="icon">
                     <img src="/img/user.svg" alt="icon" />
                   </span>
                   <input
-                    id="firstName"
+                    id="firstname"
                     type="text"
-                    name="firstName"
+                    name="firstname"
                     placeholder="First name"
                     autoComplete="off"
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    value={formik.values.firstName}
+                    value={formik.values.firstname}
                   />
                 </div>
-                {formik.touched.firstName && formik.errors.firstName ? (
-                  <p className="field-error">{formik.errors.firstName}</p>
+                {formik.touched.firstname && formik.errors.firstname ? (
+                  <p className="field-error">{formik.errors.firstname}</p>
                 ) : null}
               </div>
               <div className="form-item half">
-                <label htmlFor="lastName">Last name</label>
+                <label htmlFor="lastname">Last name</label>
                 <div
-                  className={`input-wrapper ${formik.touched.lastName && formik.errors.lastName ? "has-error" : ""}`}
+                  className={`input-wrapper ${formik.touched.lastname && formik.errors.lastname ? "has-error" : ""}`}
                 >
                   <span className="icon">
                     <img src="/img/user.svg" alt="icon" />
                   </span>
                   <input
-                    id="lastName"
+                    id="lastname"
                     type="text"
-                    name="lastName"
+                    name="lastname"
                     placeholder="Last name"
                     autoComplete="off"
                     onChange={formik.handleChange}
                     onBlur={formik.handleBlur}
-                    value={formik.values.lastName}
+                    value={formik.values.lastname}
                   />
                 </div>
-                {formik.touched.lastName && formik.errors.lastName ? (
-                  <p className="field-error">{formik.errors.lastName}</p>
+                {formik.touched.lastname && formik.errors.lastname ? (
+                  <p className="field-error">{formik.errors.lastname}</p>
                 ) : null}
               </div>
               <div className="form-item">
@@ -261,6 +308,17 @@ const SignUpPage: React.FC = () => {
                 </p>
               </div>
             </form>
+            {/* Snackbar Component */}
+            <Snackbar
+              open={snackbarOpen}
+              autoHideDuration={1000000}
+              onClose={handleCloseSnackbar}
+              anchorOrigin={{ vertical: "top", horizontal: "right" }}
+            >
+              <Alert onClose={handleCloseSnackbar} severity={snackbarSeverity}>
+                {snackbarMessage}
+              </Alert>
+            </Snackbar>
           </div>
         </div>
       </div>

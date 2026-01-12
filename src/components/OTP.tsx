@@ -6,19 +6,30 @@ import React, {
 } from "react";
 import CountdownTimer from "./CountDownTimer";
 import ArrowRightLong from "./Icons/ArrowRightLong";
+import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 // Define the types for the component's props
 type OTPInputProps = {
   OTPlength: number;
+  code: any;
+  email: any;
 };
 
 const TIMEOUT_DURATION = 120;
 
-const OTPInput: React.FC<OTPInputProps> = ({ OTPlength }: OTPInputProps) => {
+const OTPInput: React.FC<OTPInputProps> = ({
+  OTPlength,
+  code,
+  email,
+}: OTPInputProps) => {
   const [otp, setOtp] = useState<string[]>(new Array(OTPlength).fill(""));
   const inputsRef = useRef<(HTMLInputElement | null)[]>([]);
   const { isExpired, formattedTime, startTimer } =
     CountdownTimer(TIMEOUT_DURATION);
+  const { checkCode } = useAuth();
+  const navigate = useNavigate();
+  const [error, setError] = useState<string | null>(null);
 
   const handleChange = (
     index: number,
@@ -54,12 +65,23 @@ const OTPInput: React.FC<OTPInputProps> = ({ OTPlength }: OTPInputProps) => {
     startTimer(TIMEOUT_DURATION);
   };
 
-  const handleSubmit = (event: React.FormEvent) => {
+  const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     const fullOtp = otp.join("");
-    if (fullOtp.length === length && !isExpired) {
+    if (fullOtp.length === OTPlength && !isExpired) {
       console.log("Submitted OTP:", fullOtp);
-      // Implement your verification API call here
+      const validationData = {
+        email: email,
+        code: code,
+      };
+      try {
+        setError(null);
+        const response = await checkCode(validationData);
+        console.log(response);
+        navigate("/dashboard"); // Redirect on success
+      } catch (err: any) {
+        setError(err.message || "An error occurred during verification code");
+      }
     } else if (isExpired) {
       alert("OTP expired. Please resend.");
     }

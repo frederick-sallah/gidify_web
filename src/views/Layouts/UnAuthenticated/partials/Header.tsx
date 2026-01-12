@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from "react";
 import { matchPath, NavLink, useLocation } from "react-router-dom";
+import { useAuth } from "../../../../context/AuthContext";
+import ArrowRightBracket from "../../../../components/Icons/ArrowRightBracket";
+import DashboardIcon from "../../../../components/Icons/Dashboard";
 
 const Header: React.FC = () => {
   const [isSticky, setIsSticky] = useState<boolean>(false);
   const location = useLocation();
-  //const { pathname } = location;
+  const { isAuthenticated, logout } = useAuth();
   const match = matchPath("/details/:id", location.pathname);
-
-  //console.log(pathname);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -79,26 +80,50 @@ const Header: React.FC = () => {
         </nav>
         <div className="sign">
           <ul>
-            <li className="login">
-              <NavLink
-                className={({ isActive }) =>
-                  isActive ? "active-link" : "inactive-link"
-                }
-                to={{ pathname: "/login" }}
-              >
-                Login
-              </NavLink>
-            </li>
-            <li className="sign-up">
-              <NavLink
-                className={({ isActive }) =>
-                  isActive ? "active-link" : "inactive-link"
-                }
-                to={{ pathname: "/sign-up" }}
-              >
-                Sign up
-              </NavLink>
-            </li>
+            {!isAuthenticated ? (
+              <>
+                <li className="login">
+                  <NavLink
+                    className={({ isActive }) =>
+                      isActive ? "active-link" : "inactive-link"
+                    }
+                    to={{ pathname: "/login" }}
+                  >
+                    Login
+                  </NavLink>
+                </li>
+                <li className="sign-up">
+                  <NavLink
+                    className={({ isActive }) =>
+                      isActive ? "active-link" : "inactive-link"
+                    }
+                    to={{ pathname: "/sign-up" }}
+                  >
+                    Sign up
+                  </NavLink>
+                </li>
+              </>
+            ) : (
+              <>
+                <li className="my-dashboard">
+                  <NavLink
+                    className={({ isActive }) =>
+                      isActive ? "active-link" : "inactive-link"
+                    }
+                    to={{ pathname: "/dashboard" }}
+                  >
+                    <DashboardIcon width={16} height={16} color={"#332a9c"} />
+                    <span>My dashboard</span>
+                  </NavLink>
+                </li>
+                <li className="logout">
+                  <button onClick={logout} className="btn-primary">
+                    <ArrowRightBracket width={16} height={16} color={"#fff"} />
+                    <span>Log out</span>
+                  </button>
+                </li>
+              </>
+            )}
           </ul>
         </div>
       </div>
