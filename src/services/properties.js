@@ -1,5 +1,6 @@
-import { get, post } from "./api";
+import { get } from "./api";
 
+/* Get all properties */
 export const getAllProperties = async () => {
     try {
         const response = await get("/properties");
@@ -10,6 +11,7 @@ export const getAllProperties = async () => {
     }
 };
 
+/* Get property details */
 export const getPropertyDetails = async ({ id }) => {
     try {
         const response = await get(`/properties/${id}`);

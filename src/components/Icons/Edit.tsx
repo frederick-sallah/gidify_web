@@ -1,0 +1,27 @@
+type IconProps = {
+  width: number;
+  height: number;
+  color: string;
+};
+
+const EditIcon = ({ width, height, color }: IconProps) => {
+  return (
+    <svg
+      width={width}
+      height={height}
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 32 32"
+    >
+      <g>
+        <path
+          d="M27.1 7.16 24.84 4.9c-1.2-1.2-3.15-1.2-4.35 0L16.7 8.7 5.51 19.88C4.53 20.86 4 22.15 4 23.53V27c0 .55.45 1 1 1h3.47c1.38 0 2.67-.54 3.65-1.51l11.19-11.18 3.79-3.8c.58-.58.9-1.35.9-2.17s-.32-1.59-.9-2.17zM10.7 25.07c-.6.6-1.39.93-2.23.93H6v-2.47c0-.84.33-1.64.93-2.23l10.48-10.47 3.78 3.78-10.48 10.48zm14.99-14.98-3.08 3.09-3.78-3.78 3.08-3.09c.42-.42 1.1-.42 1.52 0l2.26 2.26c.2.2.31.47.31.76s-.11.55-.31.76zM26 26H16c-.55 0-1 .45-1 1s.45 1 1 1h10c.55 0 1-.45 1-1s-.45-1-1-1z"
+          fill={color}
+          opacity="1"
+          data-original={color}
+        ></path>
+      </g>
+    </svg>
+  );
+};
+
+export default EditIcon;

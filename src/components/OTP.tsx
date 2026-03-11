@@ -8,6 +8,9 @@ import CountdownTimer from "./CountDownTimer";
 import ArrowRightLong from "./Icons/ArrowRightLong";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { getProfile } from "../services/dashboard/profile";
+import { setProfileInfo } from "../store/profileSlice";
 
 // Define the types for the component's props
 type OTPInputProps = {
@@ -23,6 +26,7 @@ const OTPInput: React.FC<OTPInputProps> = ({
   code,
   email,
 }: OTPInputProps) => {
+  const dispatch = useDispatch();
   const [otp, setOtp] = useState<string[]>(new Array(OTPlength).fill(""));
   const inputsRef = useRef<(HTMLInputElement | null)[]>([]);
   const { isExpired, formattedTime, startTimer } =
@@ -33,7 +37,7 @@ const OTPInput: React.FC<OTPInputProps> = ({
 
   const handleChange = (
     index: number,
-    event: ChangeEvent<HTMLInputElement>
+    event: ChangeEvent<HTMLInputElement>,
   ) => {
     const { value } = event.target;
     if (!/^\d*$/.test(value)) return; // Only allow digits
@@ -50,7 +54,7 @@ const OTPInput: React.FC<OTPInputProps> = ({
 
   const handleKeyDown = (
     index: number,
-    event: KeyboardEvent<HTMLInputElement>
+    event: KeyboardEvent<HTMLInputElement>,
   ) => {
     if (event.key === "Backspace" && !otp[index] && index > 0) {
       // Move focus to the previous input on backspace if current is empty
@@ -78,6 +82,17 @@ const OTPInput: React.FC<OTPInputProps> = ({
         setError(null);
         const response = await checkCode(validationData);
         console.log(response);
+        /* Set profile info */
+        const getUserProfile = async () => {
+          try {
+            const response = await getProfile();
+            dispatch(setProfileInfo(response.data));
+            //console.log(response);
+          } catch (err: any) {
+            console.log(err);
+          }
+        };
+        getUserProfile();
         navigate("/dashboard"); // Redirect on success
       } catch (err: any) {
         setError(err.message || "An error occurred during verification code");

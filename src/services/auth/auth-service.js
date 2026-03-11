@@ -1,5 +1,6 @@
 import { post } from "../api";
 
+/* User registration */
 export const userRegistration = async (formData) => {
     try {
         const response = await post('/auth/register', formData);

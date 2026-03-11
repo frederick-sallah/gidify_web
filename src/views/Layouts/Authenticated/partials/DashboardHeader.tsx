@@ -1,6 +1,5 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
-import BadgeCheck from "../../../../components/Icons/BadgeCheck";
 import NotificationIcon from "../../../../components/Icons/Notifications";
 import UserIcon from "../../../../components/Icons/User";
 import { Divider, Menu, MenuItem } from "@mui/material";
@@ -9,13 +8,16 @@ import ArrowRightBracket from "../../../../components/Icons/ArrowRightBracket";
 import SettingsIcon from "../../../../components/Icons/SettingsIcon";
 import { useAuth } from "../../../../context/AuthContext";
 import { useLocation } from "react-router-dom";
-import DashboardIcon from "../../../../components/Icons/Dashboard";
+import HomeIcon from "../../../../components/Icons/HomeIcon";
+import { useSelector } from "react-redux";
+import StatusComponent from "../../../../components/StatusComponent";
 
 const DashboardHeader = () => {
   const { logout } = useAuth();
   const location = useLocation();
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
+  const profileInfo = useSelector((state: any) => state.profile.profileInfo);
 
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
@@ -49,6 +51,9 @@ const DashboardHeader = () => {
       case "/dashboard/notifications":
         message = "Notifications";
         break;
+      case "/dashboard/users":
+        message = "Users";
+        break;
       default:
         message = "Unknown link";
         break;
@@ -61,8 +66,12 @@ const DashboardHeader = () => {
       <div className="dashboard-header-left">
         <ul>
           <li>
+            <NavLink to="/">
+              <HomeIcon width={18} height={18} color="#6B6B6B" />
+            </NavLink>
+          </li>
+          <li>
             <NavLink to="/dashboard">
-              <DashboardIcon width={14} height={14} color="#6B6B6B" />
               <span>Dashboard</span>
             </NavLink>
           </li>
@@ -71,18 +80,24 @@ const DashboardHeader = () => {
       </div>
       <div className="dashboard-header-right">
         <NavLink className="notifications" to="/dashboard/notifications">
-          <NotificationIcon width={20} height={20} color="#6B6B6B" />
+          <NotificationIcon width={18} height={18} color="#6B6B6B" />
         </NavLink>
         <div className="user" onClick={handleClick}>
           <div className="user-image">
-            <img src="/img/avatar3.jpg" alt="username" />
+            {profileInfo?.personalUserInfo === null ? (
+              <UserIcon width={16} height={16} color="#000" />
+            ) : (
+              <img
+                src={profileInfo?.personalUserInfo?.userSelfieImage}
+                alt={profileInfo?.firstname}
+              />
+            )}
           </div>
           <div className="user-name">
             <ul>
-              <li>Username</li>
+              <li>{profileInfo?.firstname + " " + profileInfo?.lastname}</li>
               <li className="status">
-                <BadgeCheck width={12} height={12} color="green" />
-                <span>Vérifié</span>
+                <StatusComponent statusText={profileInfo?.status} />
               </li>
             </ul>
           </div>

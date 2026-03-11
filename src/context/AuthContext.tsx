@@ -1,11 +1,12 @@
 // src/context/AuthContext.tsx
-import React, {
+import {
   createContext,
   useContext,
   useState,
-  ReactNode,
+  type ReactNode,
   useEffect,
 } from "react";
+import { persistor } from "../store/store";
 import { post } from "../services/api";
 
 interface AuthContextType {
@@ -77,9 +78,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  const logout = () => {
+  const logout = async () => {
     setToken(null);
     localStorage.removeItem("accessToken");
+    await persistor.purge();
     setIsAuthenticated(false);
   };
 

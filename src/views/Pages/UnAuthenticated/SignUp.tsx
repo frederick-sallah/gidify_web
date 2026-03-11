@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import ReactFlagsSelect from "react-flags-select";
+import countryList from "react-select-country-list";
 import LoginLayout from "../../Layouts/UnAuthenticated/LoginLayout";
 import { NavLink } from "react-router-dom";
 import * as Yup from "yup";
@@ -9,12 +10,15 @@ import { userRegistration } from "../../../services/auth/auth-service";
 import { Alert, Snackbar } from "@mui/material";
 import { useAuth } from "../../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
+import { getCountryCodeFromIP } from "../../../utils/geolocation";
+import PhoneInput from "react-phone-number-input";
 
 // Define the shape of your form values
 interface FormValues {
   firstname: string;
   lastname: string;
   email: string;
+  phonenumber: string;
   country: string;
   password: string;
   confirmPassword: string;
@@ -33,6 +37,7 @@ const validationSchema = Yup.object({
   email: Yup.string()
     .email("Invalid email address")
     .required("This field is required"),
+  phonenumber: Yup.string().required("This field is required"),
   country: Yup.string().required("This field is required"),
   password: Yup.string()
     .min(8, "Password must be at least 8 characters")
@@ -41,7 +46,7 @@ const validationSchema = Yup.object({
     .matches(/[0-9]/, "Password requires at least one number")
     .matches(
       /[\^$*.\[\]{}\(\)?\\"\!@#%&\/\',<>\:;|_~`]/,
-      "Password requires at least one special character"
+      "Password requires at least one special character",
     )
     .required("Password is required"),
   confirmPassword: Yup.string()
@@ -55,12 +60,29 @@ const SignUpPage: React.FC = () => {
   const [selectedCountry, setSelectedCountry] = useState("");
   const [isVisiblePassword, setIsVisiblePassword] = useState(false);
   const [isVisibleConfPassword, setIsVisibleConfPassword] = useState(false);
+  const [phoneNumber, setPhoneNumber] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   // State for the Snackbar
   const [snackbarOpen, setSnackbarOpen] = useState(false);
   const [snackbarMessage, setSnackbarMessage] = useState("");
   const [snackbarSeverity, setSnackbarSeverity] = useState("success"); // 'success', 'error', 'info', 'warning'
+
+  /* Get country */
+  useEffect(() => {
+    const fetchUserCountry = async () => {
+      //setIsLoading(true);
+      const countryCode = await getCountryCodeFromIP();
+      if (countryCode) {
+        setSelectedCountry(countryCode);
+        const countryName = countryList().getLabel(countryCode);
+        formik.setFieldValue("country", countryName + "(" + countryCode + ")");
+      }
+      //setIsLoading(false);
+    };
+
+    fetchUserCountry();
+  }, []);
 
   // Redirect if the user is already logged in
   useEffect(() => {
@@ -72,21 +94,22 @@ const SignUpPage: React.FC = () => {
   const formik = useFormik<FormValues>({
     // Specify the FormValues interface
     initialValues: {
-      firstname: "Sadate",
-      lastname: "ASSOKA",
-      email: "assokasadate@gmail.com",
-      country: "GH",
-      password: "eldoS@d@te92",
-      confirmPassword: "eldoS@d@te92",
+      firstname: "",
+      lastname: "",
+      email: "",
+      phonenumber: "",
+      country: selectedCountry,
+      password: "",
+      confirmPassword: "",
     },
     validationSchema: validationSchema,
 
     onSubmit: async (values, { setSubmitting, resetForm }) => {
       delete values.confirmPassword;
-      //console.log(JSON.stringify(values, null, 2));
+      console.log(JSON.stringify(values, null, 2));
       try {
         const response = await userRegistration(
-          JSON.stringify(values, null, 2)
+          JSON.stringify(values, null, 2),
         );
         //console.log(response.message);
         setSnackbarMessage(response.message);
@@ -107,7 +130,14 @@ const SignUpPage: React.FC = () => {
 
   const selectCountry = (code: any) => {
     setSelectedCountry(code);
-    formik.setFieldValue("country", code);
+    const countryName = countryList().getLabel(code);
+    //console.log(countryName + " (" + code + ")");
+    formik.setFieldValue("country", countryName + " (" + code + ")");
+  };
+
+  const selectPhoneNumber = (number: any) => {
+    setPhoneNumber(number);
+    formik.setFieldValue("phonenumber", number);
   };
 
   const toggleVisibilityPassword = () => {
@@ -210,7 +240,26 @@ const SignUpPage: React.FC = () => {
                 ) : null}
               </div>
               <div className="form-item">
-                <label htmlFor="full-name">Country</label>
+                <label htmlFor="country">Phone number</label>
+                <div
+                  className={`input-wrapper ${formik.touched.phonenumber && formik.errors.phonenumber ? "has-error" : ""}`}
+                >
+                  <span className="icon">
+                    <img src="/img/phone.svg" alt="icon" />
+                  </span>
+                  <PhoneInput
+                    id="phonenumber"
+                    onChange={selectPhoneNumber}
+                    value={formik.values.phonenumber}
+                    name="phonenumber"
+                  />
+                </div>
+                {formik.touched.phonenumber && formik.errors.phonenumber ? (
+                  <p className="field-error">{formik.errors.phonenumber}</p>
+                ) : null}
+              </div>
+              <div className="form-item">
+                <label htmlFor="country">Country</label>
                 <div
                   className={`input-wrapper ${formik.touched.country && formik.errors.country ? "has-error" : ""}`}
                 >
@@ -221,12 +270,14 @@ const SignUpPage: React.FC = () => {
                     className="menu-flags"
                     selected={selectedCountry}
                     onSelect={(code) => selectCountry(code)}
+                    id="country"
                   />
                 </div>
                 {formik.touched.country && formik.errors.country ? (
                   <p className="field-error">{formik.errors.country}</p>
                 ) : null}
               </div>
+
               <div className="form-item">
                 <label htmlFor="password">Password</label>
                 <div

@@ -49,6 +49,7 @@ h4,
 h5,
 h6 {
     margin: 0;
+    letter-spacing: 0;
 }
 
 ul {
@@ -236,5 +237,12 @@ h3 {
         .MuiAlert-message {
             font-family: "ITC Avant Garde Medium", sans-serif;
         }
+    }
+}
+
+/*  React Flags Select  */
+.ReactFlagsSelect-module_flagsSelect__2pfa2 {
+    .ReactFlagsSelect-module_selectBtn__19wW7 {
+        font-family: "ITC Avant Garde Medium", sans-serif;
     }
 }

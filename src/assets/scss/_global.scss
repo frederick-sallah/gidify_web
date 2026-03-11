@@ -962,401 +962,6 @@
     }
 }
 
-/* Login and sign up */
-.login-page,
-.signup-page,
-.forgot-password-page {
-    width: 100%;
-    height: auto;
-    display: flex;
-    padding: 0;
-    &-inner {
-        width: 100%;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: row;
-        padding: 40px;
-        &-left {
-            width: 50%;
-            border-radius: 50px;
-            position: relative;
-        }
-        &-right {
-            width: 50%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            align-items: center;
-            justify-content: center;
-            padding: 0 0 0 40px;
-            .close {
-                position: absolute;
-                top: 0;
-                right: 0;
-                img {
-                    width: 20px;
-                    height: auto;
-                }
-            }
-            h1 {
-                font-size: 34px;
-                line-height: 38px;
-                font-family: "ITC Avant Garde Bold", sans-serif;
-                margin: 50px 0 0 0;
-            }
-            .form {
-                width: 100%;
-                max-width: 440px;
-                display: flex;
-                flex-direction: row;
-                flex-wrap: wrap;
-                justify-content: space-between;
-                margin: 50px 0 0 0;
-                row-gap: 12px;
-                @include transition(0.3s);
-                &-item {
-                    width: 100%;
-                    display: flex;
-                    flex-direction: column;
-                    flex-wrap: wrap;
-                    align-items: flex-start;
-                    margin: 0;
-                    &.half {
-                        width: calc(50% - 8px);
-                    }
-                    &.forgot-password {
-                        display: flex;
-                        flex-direction: row;
-                        justify-content: flex-end;
-                        a {
-                            text-decoration: underline;
-                            color: $color-primary;
-                            font-size: 14px;
-                            line-height: 16px;
-                            font-family: "ITC Avant Garde Medium", sans-serif;
-                        }
-                    }
-                    &.submit {
-                        margin: 10px 0 0 0;
-                        button {
-                            width: 100%;
-                            min-height: 44px;
-                            background-color: $color-primary;
-                            font-size: 18px;
-                            line-height: 20px;
-                            border-radius: 10px;
-                            span {
-                                color: #fff;
-                            }
-                        }
-                    }
-                    &.link {
-                        display: flex;
-                        flex-direction: row;
-                        justify-content: center;
-                        margin: 10px 0 0 0;
-                        p {
-                            font-size: 14px;
-                            line-height: 18px;
-                            a {
-                                color: $color-primary;
-                                text-decoration: underline;
-                                font-family: "ITC Avant Garde Medium", sans-serif;
-                                margin: 0 0 0 4px;
-                            }
-                        }
-                    }
-                    label {
-                        font-size: 16px;
-                        line-height: 20px;
-                        font-family: "ITC Avant Garde Medium", sans-serif;
-                        margin: 0 0 8px 0;
-                    }
-                    .input-wrapper {
-                        width: 100%;
-                        min-height: 40px;
-                        display: flex;
-                        flex-direction: row;
-                        border: solid 1px #b7babf;
-                        border-radius: 8px;
-                        padding: 8px 14px;
-                        column-gap: 10px;
-                        &.has-error {
-                            border-color: red;
-                        }
-                        .icon {
-                            display: flex;
-                            flex-direction: row;
-                            justify-content: center;
-                            align-items: center;
-                            padding: 0 12px 0 0;
-                            border-right: solid 1px #b7babf;
-                            img {
-                                width: 16px;
-                            }
-                        }
-                        input {
-                            width: 100%;
-                            border: none;
-                            outline: none;
-                            font-family: "ITC Avant Garde Medium", sans-serif;
-                            padding: 0;
-                        }
-                        .toggle-eye {
-                            width: 20px;
-                            height: 20px;
-                            border: none;
-                            background-color: transparent;
-                            padding: 0;
-                            @include center;
-                            img {
-                                width: 16px;
-                                height: auto;
-                            }
-                        }
-                        .menu-flags {
-                            width: 100%;
-                            padding: 0;
-                            button {
-                                width: 100%;
-                                padding: 0;
-                                border: none;
-                                min-height: 22px;
-                                & > span {
-                                    font-size: 14px;
-                                    margin: 0;
-                                    padding: 0;
-                                    //column-gap: 5px;
-                                }
-                            }
-                        }
-                    }
-                    .field-error {
-                        color: red;
-                        font-size: 13px;
-                        line-height: 16px;
-                        margin: 8px 0 0 0;
-                    }
-                }
-            }
-            .opt-wrapper {
-                width: 450px;
-                margin: 20px 0 0 0;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                row-gap: 8px;
-                @include transition(0.3s);
-                p {
-                    font-size: 13px;
-                    letter-spacing: 0;
-                    line-height: 16px;
-                    strong {
-                        font-family: "ITC Avant Garde Medium", sans-serif;
-                    }
-                    a,
-                    button {
-                        background-color: transparent;
-                        padding: 0;
-                        color: $color-primary;
-                        text-decoration: underline;
-                        cursor: pointer;
-                    }
-                }
-                form {
-                    margin: 15px 0 0 0;
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                    .otp-inputs {
-                        width: 100%;
-                        display: flex;
-                        flex-direction: row;
-                        column-gap: 12px;
-                        .otp-input-box {
-                            width: 40px;
-                            height: 40px;
-                            border: solid 1px #e0e0e0;
-                            text-align: center;
-                            border-radius: 10px;
-                            font-size: 18px;
-                            font-family: "ITC Avant Garde Medium", sans-serif;
-                            &:focus {
-                                border-color: $color-primary;
-                                box-shadow: 0 0 0 3px rgba(100, 149, 237, 0.5); /* Add a custom, accessible glow */
-                                transition: box-shadow 0.3s ease;
-                            }
-                        }
-                    }
-                    .timer-section {
-                        width: 100%;
-                        display: flex;
-                        flex-direction: column;
-                        align-items: center;
-                        row-gap: 10px;
-                        margin: 20px 0 0 0;
-                        .resend-button {
-                            background-color: transparent;
-                            margin: 5px 0 0 0;
-                            cursor: pointer;
-                        }
-                    }
-                    .submit-button {
-                        margin: 24px 0 0 0;
-                        width: 100%;
-                        min-height: 44px;
-                        background-color: $color-primary;
-                        border-radius: 10px;
-                        color: #fff;
-                        font-size: 14px;
-                        display: flex;
-                        flex-direction: row;
-                        justify-content: center;
-                        padding: 0 12px;
-                        align-items: center;
-                        column-gap: 8px;
-                        cursor: pointer;
-                    }
-                }
-            }
-            .back-button {
-                margin: 20px 0 0 0;
-                background-color: transparent;
-                column-gap: 8px;
-                display: flex;
-                flex-direction: row;
-                align-items: center;
-                padding: 8px 12px;
-                border: solid 1px #e0e0e0;
-                border-radius: 8px;
-                color: #000;
-            }
-        }
-    }
-}
-
-/* Login carousel */
-.login-carousel {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: row;
-    position: relative;
-    padding: 40px;
-    &:before {
-        content: "";
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.4);
-        position: absolute;
-        top: 0;
-        left: 0;
-        z-index: 5;
-        border-radius: 50px;
-    }
-    &:after {
-        content: "";
-        width: 100%;
-        height: 100%;
-        background-color: rgba($color-primary, 0.6);
-        position: absolute;
-        top: 0;
-        left: 0;
-        mix-blend-mode: hard-light;
-        z-index: 4;
-        border-radius: 50px;
-    }
-    & > img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-        position: absolute;
-        top: 0;
-        left: 0;
-        border-radius: 50px;
-    }
-    .logo {
-        position: absolute;
-        left: 40px;
-        top: 40px;
-        z-index: 10;
-        width: 120px;
-        img {
-            width: 100%;
-        }
-    }
-    .slick-slider {
-        width: calc(100% - 60px);
-        position: absolute;
-        bottom: 40px;
-        left: 40px;
-        z-index: 10;
-        .slick-list {
-            width: 100%;
-            .slick-track {
-                display: flex;
-                align-items: flex-end;
-                .slick-slide {
-                    height: auto;
-                    .login-carousel-item {
-                        width: calc(100% - 200px) !important;
-                        display: flex !important;
-                        flex-direction: column;
-                        align-items: flex-start;
-                        row-gap: 10px;
-                        h3 {
-                            color: #fff;
-                            font-size: 24px;
-                            line-height: 28px;
-                            font-family: "ITC Avant Garde Medium", sans-serif;
-                        }
-                        p {
-                            font-size: 14px;
-                            line-height: 22px;
-                            color: #fff;
-                        }
-                    }
-                }
-            }
-        }
-        .slick-dots {
-            display: flex !important;
-            flex-direction: row;
-            align-items: center;
-            justify-content: flex-end;
-            bottom: 10px;
-            right: 20px;
-            column-gap: 0;
-            li {
-                width: auto;
-                height: auto;
-                display: flex;
-                flex-direction: row;
-                justify-content: center;
-                button {
-                    width: 6px;
-                    height: 6px;
-                    padding: 0;
-                    border-radius: 50%;
-                    background-color: rgba(255, 255, 255, 0.5);
-                    &:before {
-                        display: none;
-                    }
-                }
-                &.slick-active {
-                    button {
-                        width: 30px;
-                        border-radius: 10px;
-                        background-color: #fff;
-                    }
-                }
-            }
-        }
-    }
-}
-
 /* Details page */
 .property-details {
     width: 100%;
@@ -1672,4 +1277,361 @@
             }
         }
     }
+}
+
+/* Selfie viewer */
+.selfie-viewer {
+    width: 200px;
+    height: 150px;
+    border-radius: 10px;
+    background-color: #f8f6ff;
+    position: relative;
+    margin: 5px 0 0 0;
+    overflow: hidden;
+    .selfie-viewer-button {
+        width: 32px;
+        height: 32px;
+        border-radius: 6px;
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        border: solid 1px #eee4e0;
+        background-color: #fff;
+        @include center;
+    }
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 0;
+    }
+    svg {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* Webcam modal */
+.webcamModal {
+    width: 100%;
+    .MuiDialog-container {
+        width: calc(100% - 200px);
+        height: calc(100% - 200px);
+        margin: 100px;
+        .MuiPaper-root {
+            width: 100%;
+            max-width: 100%;
+            height: 100%;
+            .MuiTypography-root {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                span {
+                    font-size: 30px;
+                    font-family: "ITC Avant Garde Medium", sans-serif;
+                }
+                button {
+                    width: 40px;
+                    height: 40px;
+                    background-color: transparent;
+                }
+            }
+            .MuiDialogContent-root {
+                padding: 24px;
+                .webcam-viewer {
+                    width: 100%;
+                    height: 100%;
+                    video {
+                        width: 100%;
+                        height: calc(100% - 100px);
+                    }
+                    .webcam-viewer-capture {
+                        width: auto;
+                        padding: 0 20px;
+                        min-height: 50px;
+                        margin: 30px auto 0 auto;
+                        @include center;
+                        background-color: $color-primary;
+                        color: $color-secondary;
+                        border-radius: 10px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* Personal infos madal */
+.personal,
+.user {
+    width: 100%;
+    @include center;
+    .MuiBackdrop-root {
+        background-color: rgba(0, 0, 0, 0.4);
+    }
+    .MuiDialog-container {
+        width: auto;
+        height: auto;
+        .MuiPaper-root {
+            min-width: 991px;
+            border-radius: 20px;
+            //height: 100%;
+            .MuiTypography-root {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: solid 1px #e3e3e3;
+                span {
+                    font-size: 20px;
+                    font-family: "ITC Avant Garde Medium", sans-serif;
+                }
+                button {
+                    width: 40px;
+                    height: 40px;
+                    background-color: transparent;
+                }
+            }
+            .MuiDialogContent-root {
+                padding: 0;
+                form {
+                    width: 100%;
+                    display: flex;
+                    flex-direction: row;
+                    flex-wrap: wrap;
+                    justify-content: space-between;
+                    row-gap: 20px;
+                    padding: 24px 30px;
+                    .form-group {
+                        width: 100%;
+                        display: flex;
+                        flex-direction: column;
+                        &.width_1 {
+                            width: 100%;
+                        }
+                        &.width_1-2 {
+                            width: calc(50% - 10px);
+                        }
+                        &.width_1-3 {
+                            width: calc(33% - 10px);
+                        }
+                        label {
+                            font-size: 15px;
+                            margin: 0 0 8px 0;
+                        }
+                        input,
+                        select {
+                            width: 100%;
+                            height: 44px;
+                            border: solid 1px #c7c2d5;
+                            border-radius: 10px;
+                            font-family: "ITC Avant Garde Book", sans-serif;
+                            padding: 0 20px;
+                            font-size: 16px;
+                            line-height: 20px;
+                        }
+                    }
+                }
+                .dialog-actions {
+                    width: 100%;
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: flex-end;
+                    padding: 20px 24px;
+                    border-top: solid 1px #e3e3e3;
+                    column-gap: 20px;
+                    button {
+                        width: auto;
+                        min-height: 40px;
+                        font-size: 16px;
+                        line-height: 24px;
+                        padding: 12px 30px;
+                        border-radius: 100px;
+                        border: solid 1px transparent;
+                        &.cancel {
+                            background-color: transparent;
+                            color: #000;
+                            border-color: #000;
+                        }
+                        &.update,
+                        &.approve {
+                            background-color: $color-primary;
+                            color: $color-secondary;
+                            border-color: $color-primary;
+                        }
+                        &.reject {
+                            background-color: #e32b3f;
+                            color: #fff;
+                            border-color: #e32b3f;
+                        }
+                        &.suspend {
+                            background-color: #bc0f3a;
+                            color: #fff;
+                            border-color: #bc0f3a;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.user {
+    .MuiDialog-container {
+        width: auto;
+        height: auto;
+        .MuiPaper-root {
+            min-width: calc(100vw - 200px);
+        }
+        .user-listing {
+            width: 100%;
+            display: flex;
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            row-gap: 20px;
+            padding: 40px 30px;
+            &-images {
+                width: 400px;
+                height: auto;
+                display: flex;
+                flex-direction: column;
+                row-gap: 20px;
+                .selfie,
+                .id-scan {
+                    img {
+                        width: 100%;
+                        max-height: 280px;
+                        height: auto;
+                        object-fit: cover;
+                        object-position: center;
+                    }
+                }
+            }
+            &-content {
+                width: calc(100% - 400px);
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                column-gap: 20px;
+                row-gap: 15px;
+                padding: 0 0 0 30px;
+                margin: 0 0 auto 0;
+                ul {
+                    width: calc(33% - 10px);
+                    display: flex;
+                    flex-direction: column;
+                    row-gap: 3px;
+                    li {
+                        display: flex;
+                        font-size: 16px;
+                        &:first-child {
+                            //text-decoration: underline;
+                            font-size: 14px;
+                        }
+                        &:last-child {
+                            font-family: "ITC Avant Garde Medium", sans-serif;
+                        }
+                        .badge {
+                            margin: 4px auto 0 0;
+                            padding: 3px 10px;
+                            svg {
+                                width: 15px;
+                                height: 15px;
+                            }
+                            span {
+                                font-size: 11px;
+                                line-height: 14px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* Cuustom file input */
+.custom-file-input {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    column-gap: 5px;
+    padding: 0;
+    input {
+        display: none;
+    }
+    &-label {
+        width: 100%;
+        display: flex;
+        height: 100%;
+        flex-direction: row;
+        align-items: center;
+        column-gap: 15px;
+        border: solid 1px #c7c2d5;
+        min-height: 44px;
+        border-radius: 10px;
+        padding-right: 10px;
+        label {
+            width: auto;
+            min-width: 120px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            font-size: 14px !important;
+            margin: 0 !important;
+            border-right: solid 1px #c7c2d5;
+            font-family: "ITC Avant Garde Book", sans-serif;
+            svg {
+                margin-right: 8px;
+            }
+        }
+        span {
+            -webkit-line-clamp: 1;
+            line-clamp: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+        }
+    }
+    &-error {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        .error {
+            color: "red";
+        }
+    }
+}
+
+.MuiFormControl-root {
+    .MuiFormHelperText-root {
+        &.Mui-error {
+            font-size: 13px;
+            line-height: 16px;
+            color: red;
+            margin: 6px 0 0 0;
+            font-family: "ITC Avant Garde Book", sans-serif;
+        }
+    }
+}
+
+/* Field error */
+.field-error {
+    color: red;
+    font-size: 13px;
+    line-height: 16px;
+    margin: 8px 0 0 0;
+}
+
+/* Snackbar */
+.MuiSnackbar-root {
+    z-index: 1301 !important;
 }

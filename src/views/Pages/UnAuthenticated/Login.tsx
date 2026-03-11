@@ -32,9 +32,9 @@ const LoginPage: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [otpShow, setOtpShow] = useState(false);
   // State for the Snackbar
-  const [snackbarOpen, setSnackbarOpen] = useState(false);
-  const [snackbarMessage, setSnackbarMessage] = useState("");
-  const [snackbarSeverity, setSnackbarSeverity] = useState("success"); // 'success', 'error', 'info', 'warning'
+  const [snackbarOpen, setSnackbarOpen] = useState<any>(false);
+  const [snackbarMessage, setSnackbarMessage] = useState<any>("");
+  const [snackbarSeverity, setSnackbarSeverity] = useState<any>("success"); // 'success', 'error', 'info', 'warning'
 
   // Redirect if the user is already logged in
   useEffect(() => {
@@ -82,7 +82,7 @@ const LoginPage: React.FC = () => {
   };
 
   // Handler to close the Snackbar
-  const handleCloseSnackbar = (event: any, reason: any) => {
+  const handleCloseSnackbar = (event?: any, reason?: any) => {
     // Prevents closing if the user clicks away, if desired
     if (reason === "clickaway") {
       return;
